@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logo System — 12 Number</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Figma「Logo 2 — 416929978」（1440×1024）をそのまま画面に合わせて拡大縮小する -->
+  <main class="board" id="board">
+
+    <!-- 左上：ルールの説明（各行を箱で囲む） -->
+    <div class="frame rule-box-1"></div>
+    <div class="frame rule-box-2"></div>
+    <div class="frame rule-box-3"></div>
+    <p class="rule">Split 12 digits into 4 columns of 3
+ ;each digit becomes a box whose length matches its value, set in a
+3×4 grid.</p>
+
+    <!-- 上部中央：Class / Information Graphics -->
+    <div class="frame class-box"></div>
+    <div class="frame title-box"></div>
+    <p class="class">Class</p>
+    <h1 class="title">Information Graphics</h1>
+
+    <!-- 右上：数値の可視化（縦組み）、Logo System / 12 Number -->
+    <div class="frame vertical-box"></div>
+    <img class="suuchi-no" src="assets/suuchi-no.svg" width="40.293" height="161.756" alt="数値の">
+    <img class="kashika" src="assets/kashika.svg" width="39.8361" height="162.132" alt="可視化">
+    <p class="system">Logo System</p>
+    <p class="number-label">12 Number</p>
+
+    <!-- 左：Box Number -->
+    <div class="frame box-number-box"></div>
+    <p class="box-number">Box Number</p>
+
+    <!-- 中央：数字の入力欄（下線とカーソル） -->
+    <p class="digits" id="digits" aria-hidden="true"></p>
+    <img class="underline" src="assets/underline.svg" width="194" height="4" alt="">
+    <img class="cursor" id="cursor" src="assets/cursor.svg" width="31" height="1" alt="">
+    <input class="digits-input" id="digits-input" type="text" inputmode="numeric" autocomplete="off"
+      spellcheck="false" maxlength="20" aria-label="12桁の数字" autofocus>
+
+    <!-- 入力欄の下：ロゴ -->
+    <svg class="logo" id="logo" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-label="ロゴ"></svg>
+
+    <!-- 右下：名前 -->
+    <p class="name">Ishikawa Sota</p>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>

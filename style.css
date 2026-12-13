@@ -1,0 +1,192 @@
+/* 欧文 = Haas Grot Disp R Trial（55 Roman・65 Medium）。Haas にない文字（; × など）と日本語 = ヒラギノ角ゴ */
+@font-face {
+  font-family: "Haas Grot Disp R";
+  src: url("fonts/NeueHaasGrotDispRound-55Roman-Trial.otf") format("opentype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Haas Grot Disp R";
+  src: url("fonts/NeueHaasGrotDispRound-65Medium-Trial.otf") format("opentype");
+  font-weight: 500;
+}
+
+/* 色（Figma の Red テーマ） */
+:root {
+  --bg: #a62d43;
+  --accent: #ff6a5d;
+  --text: #eaeaea;
+  --font: "Haas Grot Disp R", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* 1440×1024 の画面を、ウィンドウに収まる大きさにして中央に置く（--scale は main.js で決める） */
+.board {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 1024px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 400;
+}
+
+.board > * {
+  position: absolute;
+  margin: 0;
+}
+
+.board p,
+.board h1 {
+  line-height: normal;
+  white-space: pre;
+}
+
+/* 文字を囲む箱（線 4px、内側） */
+.frame {
+  box-sizing: border-box;
+  border: 4px solid var(--accent);
+  height: 32px;
+}
+
+/* 左上：ルールの説明 */
+.rule-box-1 { left: 40px; top: 24px; width: 260px; }
+.rule-box-2 { left: 40px; top: 69px; width: 536px; }
+.rule-box-3 { left: 40px; top: 114px; width: 73px; }
+
+.rule {
+  left: 40px;
+  top: 27px;
+  font-size: 20px;
+  line-height: 45px !important;
+  letter-spacing: -0.2px;
+}
+
+/* 上部中央 */
+.class-box { left: 712px; top: 25px; width: 46px; }
+.title-box { left: 712px; top: 69px; width: 310px; }
+
+.class {
+  left: 712px;
+  top: 37px;
+  font-size: 20px;
+  letter-spacing: -0.2px;
+}
+
+.title {
+  left: 711px;
+  top: 67px;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.36px;
+}
+
+/* 右上 */
+.vertical-box {
+  left: 1307px;
+  top: 24px;
+  width: 93.021px;
+  height: 163.007px;
+}
+
+.suuchi-no { left: 1361.71px; top: 24.33px; }
+.kashika { left: 1307.62px; top: 25.96px; }
+
+.system {
+  left: 1299px;
+  top: 208px;
+  font-size: 20px;
+  letter-spacing: -0.2px;
+}
+
+.number-label {
+  left: 1309px;
+  top: 232px;
+  font-size: 20px;
+  letter-spacing: -0.2px;
+}
+
+/* 左：Box Number */
+.box-number-box { left: 72px; top: 326px; width: 130px; }
+
+.box-number {
+  left: 71px;
+  top: 335px;
+  font-size: 24px;
+  font-weight: 500;
+}
+
+/* 中央：数字の入力欄 */
+.digits {
+  left: 619px;
+  top: 424px;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.underline {
+  left: 613px;
+  top: 449px;
+}
+
+/* カーソル：31×1 の線を 90度回して、x 618〜619・y 415〜446 に置く（--cursor-x で右へ動かす）
+   テキストボックスと同じく、打った直後は消えずに出ていて、0.5秒手を止めると 0.5秒ずつ点滅する */
+.cursor {
+  left: 603px;
+  top: 430px;
+  transform: translateX(var(--cursor-x, 0px)) rotate(90deg);
+  animation: blink 1s steps(1) 0.5s infinite;
+}
+
+.board:not(.is-focused) .cursor {
+  visibility: hidden;
+}
+
+@keyframes blink {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+/* 実際に文字を受け取る入力欄（見えない）。入力欄のあたりを押しても入力できるように重ねる */
+.digits-input {
+  left: 613px;
+  top: 410px;
+  width: 194px;
+  height: 45px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 24px;
+}
+
+/* 入力欄の下：ロゴ */
+.logo {
+  left: 72px;
+  top: 544px;
+  overflow: visible;
+}
+
+/* ロゴの箱：線だけ、4px（main.js の STROKE と同じ） */
+.logo rect {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+/* 右下：名前 */
+.name {
+  left: 1290px;
+  top: 984px;
+  font-size: 20px;
+}
