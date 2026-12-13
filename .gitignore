@@ -1,3 +1,4 @@
-# Haas Grot Disp R Trial はトライアル版なので配らない（手元の fonts/ には置いたまま使う）
+# 文字はフォントを使わず、字形を図形にした SVG（assets/type/）で出している。
+# Haas Grot Disp R Trial はトライアル版なので、手元に fonts/ を置いても上げない
 fonts/
 .DS_Store

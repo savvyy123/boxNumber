@@ -1,22 +1,10 @@
-/* 欧文 = Haas Grot Disp R Trial（55 Roman・65 Medium）。Haas にない文字（; × など）と日本語 = ヒラギノ角ゴ */
-@font-face {
-  font-family: "Haas Grot Disp R";
-  src: url("fonts/NeueHaasGrotDispRound-55Roman-Trial.otf") format("opentype");
-  font-weight: 400;
-}
+/* 文字はフォントを使わず、字形を図形にした SVG（assets/type/）で出す。
+   元のフォント：欧文 = Haas Grot Disp R Trial（55 Roman・65 Medium）、Haas にない文字（; ×）= ヒラギノ角ゴ ProN W3 */
 
-@font-face {
-  font-family: "Haas Grot Disp R";
-  src: url("fonts/NeueHaasGrotDispRound-65Medium-Trial.otf") format("opentype");
-  font-weight: 500;
-}
-
-/* 色（Figma の Red テーマ） */
+/* 色（Figma の Red テーマ）。文字の SVG の色は SVG の中に書いてある（文字 #EAEAEA・数字 #FF6A5D） */
 :root {
   --bg: #a62d43;
   --accent: #ff6a5d;
-  --text: #eaeaea;
-  --font: "Haas Grot Disp R", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
 }
 
 html,
@@ -36,9 +24,6 @@ body {
   height: 1024px;
   transform: translate(-50%, -50%) scale(var(--scale, 1));
   background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  font-weight: 400;
 }
 
 .board > * {
@@ -46,10 +31,11 @@ body {
   margin: 0;
 }
 
-.board p,
-.board h1 {
-  line-height: normal;
-  white-space: pre;
+/* 文字の SVG：字が切れないように四方に 8px の余白をつけてあるので、その分ずらして置く。
+   これで、文字の要素の left / top は Figma の値のまま */
+.type {
+  display: block;
+  margin: -8px 0 0 -8px;
 }
 
 /* 文字を囲む箱（線 4px、内側） */
@@ -63,33 +49,13 @@ body {
 .rule-box-1 { left: 40px; top: 24px; width: 260px; }
 .rule-box-2 { left: 40px; top: 69px; width: 536px; }
 .rule-box-3 { left: 40px; top: 114px; width: 73px; }
-
-.rule {
-  left: 40px;
-  top: 27px;
-  font-size: 20px;
-  line-height: 45px !important;
-  letter-spacing: -0.2px;
-}
+.rule { left: 40px; top: 27px; }
 
 /* 上部中央 */
 .class-box { left: 712px; top: 25px; width: 46px; }
 .title-box { left: 712px; top: 69px; width: 310px; }
-
-.class {
-  left: 712px;
-  top: 37px;
-  font-size: 20px;
-  letter-spacing: -0.2px;
-}
-
-.title {
-  left: 711px;
-  top: 67px;
-  font-size: 36px;
-  font-weight: 400;
-  letter-spacing: -0.36px;
-}
+.class { left: 712px; top: 37px; }
+.title { left: 711px; top: 67px; }
 
 /* 右上 */
 .vertical-box {
@@ -101,38 +67,23 @@ body {
 
 .suuchi-no { left: 1361.71px; top: 24.33px; }
 .kashika { left: 1307.62px; top: 25.96px; }
-
-.system {
-  left: 1299px;
-  top: 208px;
-  font-size: 20px;
-  letter-spacing: -0.2px;
-}
-
-.number-label {
-  left: 1309px;
-  top: 232px;
-  font-size: 20px;
-  letter-spacing: -0.2px;
-}
+.system { left: 1299px; top: 208px; }
+.number-label { left: 1309px; top: 232px; }
 
 /* 左：Box Number */
 .box-number-box { left: 72px; top: 326px; width: 130px; }
+.box-number { left: 71px; top: 335px; }
 
-.box-number {
-  left: 71px;
-  top: 335px;
-  font-size: 24px;
-  font-weight: 500;
-}
-
-/* 中央：数字の入力欄 */
+/* 中央：数字の入力欄。数字は1文字ずつの SVG を main.js が並べる */
 .digits {
   left: 619px;
   top: 424px;
-  font-size: 24px;
-  font-weight: 500;
-  color: var(--accent);
+  height: 29px;
+}
+
+.digits img {
+  position: absolute;
+  top: 0;
 }
 
 .underline {
@@ -185,8 +136,4 @@ body {
 }
 
 /* 右下：名前 */
-.name {
-  left: 1290px;
-  top: 984px;
-  font-size: 20px;
-}
+.name { left: 1290px; top: 984px; }

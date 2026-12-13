@@ -15,6 +15,22 @@ const DIGITS = 12;      // 桁数
 const PER_COL = 3;      // 1列の桁数
 const LOGO_MAX_W = 1440 - 72 - 40;   // ロゴを置ける幅（左端 72、右の余白 40）。これより広いロゴだけ縮める
 
+// 打った数字の表示：Haas Grot Disp R Trial 65 Medium 24px の字形を1文字ずつ SVG にしたもの（assets/type/）。
+// 字の幅とカーニング（前の字との詰め）は、フォントの値をそのまま写したもの（px）
+const GLYPH_PAD = 4;    // 1文字の SVG の左右の余白
+const ADVANCE = {
+  '0': 15.168, '1': 9.408, '2': 13.128, '3': 13.608, '4': 14.28, '5': 13.872,
+  '6': 14.256, '7': 12.72, '8': 14.328, '9': 14.328, ',': 5.232,
+};
+const KERN = {
+  '01': -0.24, '02': -0.12, '05': -0.12, '07': -0.6, '08': -0.12, '09': -0.12, '0,': -0.48, '21': 0.12, '22': 0.12,
+  '24': -0.36, '29': 0.12, '37': -0.36, '41': -0.6, '42': -0.12, '44': 0.12, '47': -0.36, '48': 0.12, '51': -0.48,
+  '52': -0.12, '57': -0.24, '59': -0.12, '62': -0.24, '67': -0.24, '69': -0.12, '6,': -0.12, '70': -0.36, '72': -0.12,
+  '73': -0.24, '74': -1.44, '75': -0.48, '76': -0.36, '77': 0.36, '78': -0.12, '79': -0.12, '7,': -1.56, '80': -0.12,
+  '81': -0.24, '82': -0.12, '84': 0.12, '86': -0.12, '87': -0.24, '88': 0.12, '89': -0.12, '92': -0.24, '97': -0.36,
+  '9,': -0.24, ',0': -0.48, ',1': -2.16, ',4': -0.36, ',6': -0.6, ',7': -0.6, ',9': -0.36,
+};
+
 const board = document.getElementById('board');
 const input = document.getElementById('digits-input');
 const digitsText = document.getElementById('digits');
@@ -66,6 +82,23 @@ function drawLogo(digits) {
   logo.setAttribute('height', height ? h * scale : 0);
 }
 
+// 打った数字を、1文字ずつの SVG で並べる。並べた幅（＝カーソルの位置）を返す
+function drawDigits(text) {
+  let x = 0;
+  const imgs = [...text].map((ch, i) => {
+    if (i > 0) x += ADVANCE[text[i - 1]] + (KERN[text[i - 1] + ch] || 0);
+    const img = document.createElement('img');
+    img.src = `assets/type/${ch === ',' ? 'comma' : `digit-${ch}`}.svg`;
+    img.alt = '';
+    img.style.left = `${x - GLYPH_PAD}px`;
+    return img;
+  });
+  digitsText.replaceChildren(...imgs);
+  const width = text ? x + ADVANCE[text[text.length - 1]] : 0;
+  digitsText.style.width = `${width}px`;
+  return width;
+}
+
 // 入力の文字を、12桁までの半角数字にする（全角数字も受け付ける）
 function clean(value) {
   return value
@@ -80,8 +113,8 @@ function update() {
   input.setSelectionRange(value.length, value.length);   // カーソルはいつも最後
 
   // 3桁ごとにカンマ（083,668,131,698）
-  digitsText.textContent = (value.match(/.{1,3}/g) || []).join(',');
-  board.style.setProperty('--cursor-x', `${digitsText.getBoundingClientRect().width / currentScale()}px`);
+  const width = drawDigits((value.match(/.{1,3}/g) || []).join(','));
+  board.style.setProperty('--cursor-x', `${width}px`);
 
   drawLogo([...value].map(Number));
 }
@@ -99,14 +132,9 @@ function syncFocus() {
 }
 
 // 画面の大きさに合わせて、1440×1024 を拡大縮小する
-function currentScale() {
-  return parseFloat(getComputedStyle(board).getPropertyValue('--scale')) || 1;
-}
-
 function fit() {
   const s = Math.min(window.innerWidth / 1440, window.innerHeight / 1024);
   board.style.setProperty('--scale', s);
-  update();
 }
 
 input.addEventListener('input', () => {
@@ -127,8 +155,7 @@ document.addEventListener('pointerdown', e => {
 });
 window.addEventListener('resize', fit);
 
-// フォントが読み込まれてから、文字の幅を測ってカーソルを置く
-document.fonts.ready.then(fit);
 fit();
+update();
 input.focus();
 syncFocus();
